@@ -3,9 +3,9 @@
 Sports photography portfolio. Content lives in `src/content/site.ts`.
 
 ### Adding photos
-1. Drop images into `public/photos/` (e.g. `public/photos/release.jpg`).
-2. Set `src: "/photos/release.jpg"` on the matching entry in `gallery` in `src/content/site.ts`.
-   Use `wide: true` / `tall: true` to change a tile's size in the grid.
+1. Drop web-sized images (~2000px long edge, metadata stripped) into `public/photos/`.
+2. Add an entry to `gallery` in `src/content/site.ts` with `src`, `width` and `height`.
+   The gallery is a masonry layout, so photos keep their own aspect ratio.
 3. Optionally set `heroImage: "/photos/hero.jpg"` for a full-bleed hero background.
 
 ### Development

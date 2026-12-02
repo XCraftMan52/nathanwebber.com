@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { siteContent } from "../content/site";
 import SectionHeading from "./SectionHeading";
 
@@ -29,14 +30,29 @@ export default function About() {
             Lodge, Order of the Arrow. I bring the same work ethic and attention to detail to every client shoot.
           </p>
         </div>
-        <div className="md:w-2/5 grid grid-cols-2 gap-px bg-foreground/10 self-start">
-          {stats.map((stat) => (
-            <div key={stat.label} className="bg-background p-6">
-              <div className="font-display text-4xl font-bold text-accent">{stat.value}</div>
-              <div className="mt-2 text-sm text-foreground/60">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+        {siteContent.portrait && (
+          <div className="md:w-2/5 self-start viewfinder p-3">
+            <span className="vf-tr" />
+            <span className="vf-bl" />
+            <Image
+              src={siteContent.portrait}
+              alt={`Portrait of ${siteContent.name}`}
+              width={1200}
+              height={1500}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="w-full h-auto"
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="mt-16 grid grid-cols-2 md:grid-cols-4 border-y border-foreground/10 divide-foreground/10 max-md:[&>*:nth-child(odd)]:border-r max-md:[&>*:nth-child(-n+2)]:border-b md:divide-x">
+        {stats.map((stat) => (
+          <div key={stat.label} className="py-8 px-4 text-center border-foreground/10">
+            <div className="font-display text-5xl md:text-6xl font-bold text-accent">{stat.value}</div>
+            <div className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">{stat.label}</div>
+          </div>
+        ))}
       </div>
     </section>
   );

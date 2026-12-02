@@ -8,11 +8,12 @@ export default function Hero() {
   return (
     <section id="hero" className="relative w-full min-h-screen flex items-center overflow-hidden px-6 sm:px-12">
       {siteContent.heroImage ? (
-        <Image src={siteContent.heroImage} alt="" fill priority className="object-cover opacity-50" />
+        <Image src={siteContent.heroImage} alt="" fill priority sizes="100vw" className="object-cover object-[center_30%] opacity-45" />
       ) : (
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,#2a2418_0%,#0a0a0a_60%)]" />
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/30 to-transparent" />
 
       <div className="viewfinder relative my-28 w-full max-w-6xl mx-auto px-6 py-16 sm:px-14 sm:py-24">
         <span className="vf-tr" />
@@ -24,7 +25,7 @@ export default function Hero() {
             REC
           </span>
           <span className="hidden sm:inline">{siteContent.location.toUpperCase()}</span>
-          <span className="hidden sm:inline">1/2000 · f2.8 · ISO 800</span>
+          {siteContent.heroExif && <span className="hidden sm:inline">{siteContent.heroExif}</span>}
         </div>
 
         <p className="font-mono text-sm tracking-[0.3em] text-accent uppercase mb-6">{siteContent.handle}</p>

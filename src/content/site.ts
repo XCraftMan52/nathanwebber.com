@@ -23,11 +23,11 @@ export interface Experience {
 export interface Shot {
   title: string;
   caption: string;
-  // Path under /public, e.g. "/photos/hammer-final.jpg". Leave empty to show a placeholder frame.
-  src?: string;
+  // Path under /public, e.g. "/photos/trophy.jpg"
+  src: string;
+  width: number;
+  height: number;
   exif?: string;
-  wide?: boolean;
-  tall?: boolean;
 }
 
 export interface Award {
@@ -46,6 +46,8 @@ export interface SiteContent {
   handle: string;
   // Optional full-bleed hero photo under /public, e.g. "/photos/hero.jpg"
   heroImage?: string;
+  heroExif?: string;
+  portrait?: string;
   headline: string;
   roles: string[];
   location: string;
@@ -62,6 +64,9 @@ export interface SiteContent {
 export const siteContent: SiteContent = {
   name: "Nathan Webber",
   handle: "Shots by Nate",
+  heroImage: "/photos/sideline.jpg",
+  heroExif: "1/640 · f4.5 · ISO 4000",
+  portrait: "/photos/headshot.jpg",
   headline: "Sports Photographer · Student-Athlete · Eagle Scout",
   roles: ["Sports Photographer", "All-American Hammer Thrower", "Eagle Scout (Vigil Honor)"],
   location: "Cumberland, RI",
@@ -72,12 +77,13 @@ export const siteContent: SiteContent = {
     instagramAthletics: "https://instagram.com/webber_throws",
   },
   gallery: [
-    { title: "Release", caption: "Varsity track & field", exif: "1/2000s · f/2.8 · ISO 800", wide: true },
-    { title: "Under the Lights", caption: "Friday night football", exif: "1/1000s · f/2.8 · ISO 6400", tall: true },
-    { title: "Senior Night", caption: "Senior ceremony portraits", exif: "1/250s · f/1.8 · ISO 400" },
-    { title: "Finish Line", caption: "Invitational meet", exif: "1/3200s · f/4 · ISO 200" },
-    { title: "Tip-Off", caption: "Varsity basketball", exif: "1/800s · f/2.8 · ISO 3200" },
-    { title: "Tournament Day", caption: "Championship coverage", exif: "1/1600s · f/2.8 · ISO 500", wide: true },
+    { title: "Keeping the Trophy", caption: "Thanksgiving Day · Cumberland vs. Woonsocket", src: "/photos/trophy.jpg", width: 2000, height: 1596, exif: "64mm · 1/800s · f/4.5 · ISO 640" },
+    { title: "Double Block", caption: "Varsity volleyball · Cumberland vs. Lincoln", src: "/photos/volleyball-block.jpg", width: 1333, height: 2000, exif: "55mm · 1/1000s · f/4 · ISO 6400" },
+    { title: "Release", caption: "Thanksgiving Day · Cumberland vs. Woonsocket", src: "/photos/qb-release.jpg", width: 2000, height: 1290, exif: "127mm · 1/1250s · f/5 · ISO 800" },
+    { title: "The Huddle", caption: "Varsity football · Under the lights", src: "/photos/huddle.jpg", width: 1333, height: 2000, exif: "35mm · 1/800s · f/2.8 · ISO 12800" },
+    { title: "Breakaway", caption: "Thanksgiving Day · Cumberland vs. Woonsocket", src: "/photos/breakaway.jpg", width: 2000, height: 1717, exif: "163mm · 1/1250s · f/5.6 · ISO 1250" },
+    { title: "Postgame", caption: "Varsity football · Clippers sideline", src: "/photos/postgame.jpg", width: 1569, height: 2000, exif: "64mm · 1/1250s · f/4 · ISO 640" },
+    { title: "Sideline", caption: "Varsity football · Under the lights", src: "/photos/sideline.jpg", width: 1333, height: 2000, exif: "89mm · 1/640s · f/4.5 · ISO 4000" },
   ],
   experience: [
     {
