@@ -1,13 +1,13 @@
-import About from "components/About";
-import Contact from "components/Contact";
-import Footer from "components/Footer";
-import Header from "components/Header";
-import Hero from "components/Hero";
-import Gallery from "components/Gallery";
-import Experience from "components/Experience";
-import Athletics from "components/Athletics";
-import Honors from "components/Honors";
-import Education from "components/Education";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Gallery from "@/components/Gallery";
+import Experience from "@/components/Experience";
+import Athletics from "@/components/Athletics";
+import Honors from "@/components/Honors";
+import Education from "@/components/Education";
 
 export default function Home() {
   return (
